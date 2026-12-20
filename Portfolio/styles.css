@@ -33,21 +33,21 @@ body[data-theme="dark"] {
 }
 
 body[data-theme="light"] {
-    --bg: #f4f6fb;
-    --bg-alt: #eef2f8;
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
     --surface: #ffffff;
-    --surface-hover: #f8fafc;
+    --surface-hover: #f1f5f9;
     --text: #0f172a;
     --text-muted: #475569;
-    --border: #dce3ee;
+    --border: #e2e8f0;
     --border-hover: #0284c7;
-    --accent: #0284c7;
-    --accent-2: #4f46e5;
-    --accent-tint: rgba(2, 132, 199, 0.09);
+    --accent: #0369a1;
+    --accent-2: #4338ca;
+    --accent-tint: rgba(3, 105, 161, 0.08);
     --live: #047857;
-    --live-tint: rgba(5, 150, 105, 0.11);
-    --header-bg: rgba(244, 246, 251, 0.88);
-    --shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.07);
+    --live-tint: rgba(4, 120, 87, 0.1);
+    --header-bg: rgba(255, 255, 255, 0.92);
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 /* =============================================
@@ -299,7 +299,24 @@ body[data-theme="light"] .stat-box,
 body[data-theme="light"] .project-card,
 body[data-theme="light"] .contact-card,
 body[data-theme="light"] .contact-form-container {
-    box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.06);
+    box-shadow: none;
+}
+
+body[data-theme="light"] .project-card:hover {
+    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+}
+
+body[data-theme="light"] .about-card {
+    background: transparent;
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0;
+    padding: 0.25rem 0 0.25rem 1.5rem;
+}
+
+body[data-theme="light"] .stat-box {
+    background: #ffffff;
+    border-color: #e2e8f0;
 }
 
 body[data-theme="light"] .code-card {
@@ -563,6 +580,7 @@ body[data-theme="light"] .tk-bool { color: #f472b6; }
 
 .section {
     padding: 4rem 0;
+    scroll-margin-top: 76px;
 }
 
 .about-section,

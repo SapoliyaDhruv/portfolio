@@ -100,19 +100,28 @@ const navLinks = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('section[id]');
 
 function updateActiveNav() {
-    const scrollPosition = window.scrollY + 120;
+    const scrollPosition = window.scrollY + 140;
+    const isAtBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20;
 
+    if (isAtBottom && sections.length) {
+        const lastId = sections[sections.length - 1].getAttribute('id');
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${lastId}`);
+        });
+        return;
+    }
+
+    let currentId = '';
     sections.forEach(section => {
         const top = section.offsetTop;
         const height = section.offsetHeight;
-        const id = section.getAttribute('id');
-
         if (scrollPosition >= top && scrollPosition < top + height) {
-            navLinks.forEach(link => {
-                const isCurrent = link.getAttribute('href') === `#${id}`;
-                link.classList.toggle('active', isCurrent);
-            });
+            currentId = section.getAttribute('id');
         }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
     });
 }
 
