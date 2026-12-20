@@ -1,39 +1,106 @@
 /* =============================================
-   EMAILJS INITIALIZATION (With Environment Variables)
+   THEME TOGGLE - SIMPLE & WORKING VERSION
    ============================================= */
 
-// Load from environment variables or use fallback
-const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || "BGEZefBKEBedpSAyx";
-const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID || "service_5s6u7ao";
-const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || "template_odwxvce";
-
-// Only initialize if keys are properly set
-if (EMAILJS_PUBLIC_KEY !== "BGEZefBKEBedpSAyx") {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-}
-
-/* =============================================
-   THEME TOGGLE
-   ============================================= */
-
+// Get elements
 const themeToggle = document.getElementById('themeToggle');
 const htmlElement = document.documentElement;
 const bodyElement = document.body;
 
-// Check for saved theme preference or default to 'dark'
-const currentTheme = localStorage.getItem('theme') || 'dark';
-if (currentTheme === 'light') {
-    bodyElement.classList.add('light');
+// Initialize theme on page load
+function initializeTheme() {
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    
+    if (savedTheme === 'light') {
+        bodyElement.setAttribute('data-theme', 'light');
+    } else {
+        bodyElement.setAttribute('data-theme', 'dark');
+    }
 }
 
-// Theme toggle event listener
-themeToggle.addEventListener('click', () => {
-    bodyElement.classList.toggle('light');
-    
-    // Save preference
-    const theme = bodyElement.classList.contains('light') ? 'light' : 'dark';
-    localStorage.setItem('theme', theme);
-});
+// Run on page load
+window.addEventListener('DOMContentLoaded', initializeTheme);
+
+// Theme toggle click handler
+if (themeToggle) {
+    themeToggle.addEventListener('click', function() {
+        const currentTheme = bodyElement.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        bodyElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('portfolio-theme', newTheme);
+        
+        console.log('Theme changed to:', newTheme);
+    });
+}
+
+/* =============================================
+   MOBILE NAVIGATION MENU
+   ============================================= */
+
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const primaryNav = document.getElementById('primaryNav');
+
+if (mobileMenuToggle && primaryNav) {
+    mobileMenuToggle.addEventListener('click', () => {
+        const isOpen = primaryNav.classList.toggle('open');
+        mobileMenuToggle.classList.toggle('active', isOpen);
+        mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    primaryNav.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            primaryNav.classList.remove('open');
+            mobileMenuToggle.classList.remove('active');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        });
+    });
+}
+
+/* =============================================
+   PROJECT CATEGORY FILTERING
+   ============================================= */
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+if (filterButtons.length && projectCards.length) {
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const selectedFilter = button.getAttribute('data-filter');
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            button.classList.add('active');
+            button.setAttribute('aria-selected', 'true');
+
+            projectCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const shouldShow = selectedFilter === 'all' || cardCategory === selectedFilter;
+
+                card.classList.toggle('hidden-by-filter', !shouldShow);
+                if (shouldShow) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    });
+}
+
+/* =============================================
+   EMAILJS INITIALIZATION
+   ============================================= */
+
+const EMAILJS_PUBLIC_KEY = "BGEZefBKEBedpSAyx";
+const EMAILJS_SERVICE_ID = "service_5s6u7ao";
+const EMAILJS_TEMPLATE_ID = "template_odwxvce";
+
+if (EMAILJS_PUBLIC_KEY) {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+}
 
 /* =============================================
    SMOOTH SCROLL FOR NAV LINKS
@@ -274,18 +341,6 @@ window.addEventListener('scroll', () => {
 });
 
 /* =============================================
-   KEYBOARD ACCESSIBILITY
-   ============================================= */
-
-// Ensure theme toggle is keyboard accessible
-themeToggle.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        themeToggle.click();
-    }
-});
-
-/* =============================================
    FORM VALIDATION
    ============================================= */
 
@@ -324,7 +379,7 @@ if (contactForm) {
 
 console.log(`
     %cWelcome to Dhruv Sapoliya's Portfolio! 🚀
-    %cFresher | Cybersecurity Enthusiast & Full-Stack Developer
+    %cFull-Stack, Mobile & Cybersecurity Developer
     %cOpen to internship opportunities and entry-level roles!
     %cGet in touch: sapoliyadhruv30@gmail.com
     %cGitHub: https://github.com/SapoliyaDhruv/
