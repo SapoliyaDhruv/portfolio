@@ -77,8 +77,8 @@ if (filterButtons.length && projectCards.length) {
             button.setAttribute('aria-selected', 'true');
 
             projectCards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
-                const shouldShow = selectedFilter === 'all' || cardCategory === selectedFilter;
+                const cardCategories = (card.getAttribute('data-category') || '').split(/\s+/);
+                const shouldShow = selectedFilter === 'all' || cardCategories.includes(selectedFilter);
 
                 card.classList.toggle('hidden-by-filter', !shouldShow);
                 if (shouldShow) {
